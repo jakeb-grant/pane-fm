@@ -1,8 +1,9 @@
 use crate::error::AppError;
 use crate::progress;
 use serde::Serialize;
+use std::collections::HashSet;
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use tauri::{AppHandle, Emitter};
 
@@ -91,6 +92,8 @@ struct SearchState {
     count: usize,
     last_emit_ms: u64,
     gen: u64,
+    // Canonical paths of directories reached through symlinks, to break cycles
+    visited: HashSet<PathBuf>,
 }
 
 impl SearchState {
@@ -100,6 +103,7 @@ impl SearchState {
             count: 0,
             last_emit_ms: 0,
             gen,
+            visited: HashSet::new(),
         }
     }
 
@@ -217,6 +221,16 @@ fn walk_search(
 
         let is_dir = ft.is_dir() || (ft.is_symlink() && path_buf.is_dir());
         if is_dir {
+            if ft.is_symlink() {
+                match fs::canonicalize(&path_buf) {
+                    Ok(real) => {
+                        if !state.visited.insert(real) {
+                            continue;
+                        }
+                    }
+                    Err(_) => continue,
+                }
+            }
             walk_search(&path_buf, base, query, glob_mode, show_hidden, state, app)?;
             if state.count >= MAX_RESULTS {
                 return Ok(());
@@ -255,6 +269,9 @@ pub async fn search_files(
 
     tokio::task::spawn_blocking(move || {
         let mut state = SearchState::new(gen);
+        if let Ok(real) = fs::canonicalize(&root_path) {
+            state.visited.insert(real);
+        }
         let _ = walk_search(
             &root_path,
             &root_path,

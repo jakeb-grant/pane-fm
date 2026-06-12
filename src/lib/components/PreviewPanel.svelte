@@ -1,4 +1,5 @@
 <script lang="ts">
+import { onDestroy } from "svelte";
 import type { FileEntry, FilePreview, PdfPreview } from "$lib/commands";
 import { isPdfPreviewable } from "$lib/constants";
 import { getIconForEntry } from "$lib/icons";
@@ -100,6 +101,7 @@ $effect(() => {
 });
 
 let dragging = $state(false);
+let stopDrag: (() => void) | null = null;
 
 function onpointerdown(e: PointerEvent) {
 	e.preventDefault();
@@ -118,11 +120,15 @@ function onpointerdown(e: PointerEvent) {
 		dragging = false;
 		window.removeEventListener("pointermove", onpointermove);
 		window.removeEventListener("pointerup", onpointerup);
+		stopDrag = null;
 	}
 
 	window.addEventListener("pointermove", onpointermove);
 	window.addEventListener("pointerup", onpointerup);
+	stopDrag = onpointerup;
 }
+
+onDestroy(() => stopDrag?.());
 </script>
 
 <div class="preview-panel" style:width="{width}px" transition:overlayFade>

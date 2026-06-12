@@ -77,7 +77,7 @@ pub fn list_trash() -> Result<Vec<FileEntry>, AppError> {
             name,
             path: path_buf.to_string_lossy().to_string(),
             is_dir: metadata.is_dir(),
-            is_symlink: false,
+            is_symlink: metadata.is_symlink(),
             size: metadata.len(),
             modified,
             mime_type,

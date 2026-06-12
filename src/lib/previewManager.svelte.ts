@@ -136,7 +136,11 @@ export function createPreviewManager(getFm: () => FileManager) {
 							previewCache.set(adj.path, adj.modified, { type: "none" });
 							return;
 						}
-						if (pendingPrefetch.size > 20) pendingPrefetch.clear();
+						while (pendingPrefetch.size >= 20) {
+							const oldest = pendingPrefetch.keys().next().value;
+							if (oldest === undefined) break;
+							pendingPrefetch.delete(oldest);
+						}
 						pendingPrefetch.set(adj.path, {
 							path: adj.path,
 							mtime: adj.modified,

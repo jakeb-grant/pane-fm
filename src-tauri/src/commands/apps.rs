@@ -84,6 +84,14 @@ pub fn list_apps_for_mime(mime_type: String) -> Vec<AppEntry> {
 
 #[tauri::command]
 pub fn open_with_app(path: String, desktop_id: String) -> Result<(), AppError> {
+    // Must be a bare filename — joining a path with separators or ".." would
+    // let the webview execute an Exec line from outside the applications dirs
+    if std::path::Path::new(&desktop_id).file_name() != Some(std::ffi::OsStr::new(&desktop_id)) {
+        return Err(AppError::Desktop {
+            message: format!("Invalid desktop id: {desktop_id}"),
+        });
+    }
+
     let data_dirs = get_xdg_data_dirs();
 
     // Find and parse the .desktop file
