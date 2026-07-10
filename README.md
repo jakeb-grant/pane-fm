@@ -38,6 +38,8 @@ bun run tauri build
 
 Requires: [Rust](https://rustup.rs/), [Bun](https://bun.sh/), `webkit2gtk-4.1`
 
+Optional at runtime: `zstd` (.tar.zst archives), `udisks2` (drive mounting), a [Nerd Font](https://www.nerdfonts.com/) and [Inter](https://rsms.me/inter/) for the intended look
+
 ## Features
 
 **Navigation**
