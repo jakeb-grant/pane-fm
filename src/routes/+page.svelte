@@ -202,6 +202,8 @@ $effect(() => preview.track());
 let mouseCursorHidden = $state(false);
 let contentEl = $state<HTMLDivElement | null>(null);
 let contentWidth = $state(1200);
+let windowWidth = $state(1200);
+const sidebarCollapsed = $derived(windowWidth < 700);
 const compact = $derived(contentWidth < 700);
 const narrow = $derived(contentWidth < 500);
 
@@ -992,10 +994,11 @@ onDestroy(() => {
 });
 </script>
 
-<svelte:window onkeydown={handleWindowKeydown} onmousemove={(e) => { if (e.screenX !== lastMousePos.x || e.screenY !== lastMousePos.y) { lastMousePos = { x: e.screenX, y: e.screenY }; mouseCursorHidden = false; }}} />
+
+<svelte:window bind:innerWidth={windowWidth} onkeydown={handleWindowKeydown} onmousemove={(e) => { if (e.screenX !== lastMousePos.x || e.screenY !== lastMousePos.y) { lastMousePos = { x: e.screenX, y: e.screenY }; mouseCursorHidden = false; }}} />
 
 <div class="app" class:hide-cursor={mouseCursorHidden}>
-	<Sidebar currentPath={fm.currentPath} onnavigate={(path) => fm.navigate(path)} drives={fm.drives} homeDir={fm.homeDir} onrefreshdrives={() => fm.refreshDrives()} onerror={(msg) => fm.setError(msg)} collapsed={narrow} isDragging={fm.isDragging} dropTarget={fm.dropTarget} ondragover={handleDragOverTarget} ondrop={handleDropOnTarget} ondragleave={handleDragLeaveTarget} />
+	<Sidebar currentPath={fm.currentPath} onnavigate={(path) => fm.navigate(path)} drives={fm.drives} homeDir={fm.homeDir} onrefreshdrives={() => fm.refreshDrives()} onerror={(msg) => fm.setError(msg)} collapsed={sidebarCollapsed} isDragging={fm.isDragging} dropTarget={fm.dropTarget} ondragover={handleDragOverTarget} ondrop={handleDropOnTarget} ondragleave={handleDragLeaveTarget} />
 
 	<div class="main-column">
 		{#if tabs.tabs.length > 1}
