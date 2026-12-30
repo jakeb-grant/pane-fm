@@ -4,6 +4,11 @@
 
 # pane-fm
 
+> **No longer maintained.** This is the final release and the repository is archived.
+> Forks are welcome.
+>
+> For a keyboard-first file manager, use [Yazi](https://github.com/sxyazi/yazi).
+
 A themeable file manager for Hyprland. Built with Tauri, Svelte, and Rust.
 
 [![AUR](https://img.shields.io/aur/version/pane-fm-git?label=AUR&logo=archlinux)](https://aur.archlinux.org/packages/pane-fm-git)
