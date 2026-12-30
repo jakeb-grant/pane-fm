@@ -1,6 +1,6 @@
 {
 	"name": "pane-fm",
-	"version": "0.1.10",
+	"version": "0.1.11",
 	"description": "",
 	"type": "module",
 	"scripts": {
@@ -15,7 +15,7 @@
 	"license": "MIT",
 	"dependencies": {
 		"@crabnebula/tauri-plugin-drag": "^2.1.0",
-		"@tauri-apps/api": "^2",
+		"@tauri-apps/api": "~2.11.0",
 		"@tauri-apps/plugin-opener": "^2",
 		"highlight.js": "^11.11.1"
 	},
