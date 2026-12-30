@@ -23,7 +23,7 @@ mime_guess = "2"
 infer = "0.19"
 dirs = "6"
 tokio = { version = "1", features = ["rt"] }
-zip = { version = "4", default-features = false, features = ["deflate"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
 flate2 = "1"
 tar = "0.4"
 toml = "0.8"
